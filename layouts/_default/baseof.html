@@ -1,5 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "en" }}" class="h-full">
+{{- /* .Site.LanguageCode is deprecated as of Hugo 0.158.0, which introduced
+       .Site.Language.Locale as its replacement. */ -}}
+{{- $lang := "" -}}
+{{- if ge hugo.Version "0.158.0" -}}
+    {{- $lang = .Site.Language.Locale -}}
+{{- else -}}
+    {{- $lang = .Site.LanguageCode -}}
+{{- end }}
+<html lang="{{ $lang | default "en" }}" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
